@@ -24,7 +24,7 @@ public class NvmWrapperTest {
 
     // Create a new freestyle project with a unique name, with an "Execute shell" build step;
     // if running on Windows, this will be an "Execute Windows batch command" build step
-    FreeStyleProject project = j.createFreeStyleProject();
+    FreeStyleProject project = j.createFreeStyleProject("NVM workspace with spaces");
     FilePath workspace = j.jenkins.getWorkspaceFor(project);
     workspace.child(".nvm").mkdirs();
     String absPath = new File(workspace.child(".nvm").toURI()).getAbsolutePath();

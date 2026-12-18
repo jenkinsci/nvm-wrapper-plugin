@@ -155,7 +155,8 @@ public class NvmWrapperUtil {
     }
     cmdBuild.add(nodeMirrorBinaries);
     cmdBuild.add("NVM_PROFILE=/dev/null"); //Avoid modifying profile
-    cmdBuild.add(installer.absolutize().getRemote());
+    // The launcher runs in the workspace. Keep its path out of the shell command.
+    cmdBuild.add("./" + installer.getName());
 
     args.add(cmdBuild.stream().collect(Collectors.joining(" ")));
 
